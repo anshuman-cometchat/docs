@@ -203,6 +203,19 @@ NSString *authToken = @"AUTH_TOKEN";
 
 On success, the callback returns a [`User`](/sdk/reference/entities#user) object containing the logged-in user's details.
 
+## Login errors
+
+Both `login(UID:authKey:)` and `login(authToken:)` report a failed login through `onError`. Compare `CometChatException.errorCode` against these `CometChatConstants.Errors` constants.
+
+| Code | Raised when |
+|---|---|
+| `ERROR_REQUEST_IN_PROGRESS` | `login()` was called while another login, including one the SDK started itself, is still waiting for the server. The new call fails at once and sends nothing. The login already in progress still completes and calls its own callback. |
+| `ERROR_JSON_EXCEPTION` | The server's login response could not be read, for example because it had no user data or the user in it did not parse. |
+
+<Note>
+Run one login at a time. Wait for the first login's `onSuccess` or `onError` before you call `login()` again.
+</Note>
+
 ## Logout
 
 Call `logout()` when your user logs out of your app. This clears the local session.
