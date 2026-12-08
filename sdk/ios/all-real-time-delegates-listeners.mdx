@@ -485,6 +485,8 @@ The `CometChatConnectionDelegate` provides you with live events related to the W
 | **onfeatureThrottled()**                         | This event is triggered when a feature is throttled due to rate limiting.                               |
 | **onConnectionError(error:** [`CometChatException`](/sdk/reference/auxiliary#cometchatexception)**)** | This event is triggered when there is an error in the connection.                                       |
 
+All methods in `CometChatConnectionDelegate` are optional. Implement only the ones you need; the SDK calls only the methods your delegate implements.
+
 In order to receive connection events, you must add protocol conformance `CometChatConnectionDelegate` as shown below:
 
 <Tabs>
