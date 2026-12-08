@@ -97,12 +97,12 @@ extension AppDelegate: CometChatConnectionDelegate {
 </Tab>
 </Tabs>
 
-All methods in `CometChatConnectionDelegate` are optional. Implement only the callbacks you need; the SDK calls only the methods your delegate implements. For example, to react only when the connection drops:
+All methods in `CometChatConnectionDelegate` are optional. Implement only the callbacks you need; the SDK calls only the methods your delegate implements. For example, a view controller that reacts only when the connection drops:
 
 <Tabs>
 <Tab title="Swift">
 ```swift
-extension AppDelegate: CometChatConnectionDelegate {
+extension ViewController: CometChatConnectionDelegate {
 
     func disconnected() {
         print("disconnected")
