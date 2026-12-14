@@ -122,12 +122,12 @@ Media bytes live outside the database because `Attachment.localPath` is public A
 
 ## Where the SDK stores its local data
 
-The SDK keeps two local databases, both in your app's `Library/Application Support/cometchat/` folder. Neither one is in `Documents/`.
+The SDK keeps two local databases, both in your app's `Library/Application Support/cometchat/` folder. Normally neither one is in `Documents/`.
 
 | Database | Folder | Present when | Encrypted at rest? |
 |---|---|---|---|
 | Offline cache (messages, conversations, the pending-send outbox) | `cometchat/offline/` | Offline support is enabled | Yes, when `atRest` is `"SQLCIPHER"` |
-| `CometChatSDK.db` (the SDK's own cache, including the logged-in user that `getLoggedInUser()` returns) | `cometchat/legacy/` | Always | **No** — `setEncryption(true)` covers the offline cache only |
+| `CometChatSDK.db` (the SDK's own cache, including the logged-in user that `getLoggedInUser()` returns) | `cometchat/legacy/` | Always (created when the SDK first needs it) | **No** — `setEncryption(true)` covers the offline cache only |
 
 Both folders get the same file treatment:
 
@@ -147,7 +147,7 @@ Earlier SDK versions kept `CometChatSDK.db` in your app's `Documents/` folder. T
 | A copy appears in `Documents/` after the move (for example, the app ran an older SDK version again) | Keeps the file in `Application Support` and deletes the `Documents/` copy. |
 
 <Warning>
-Do not read, copy or clean up `Documents/CometChatSDK.db` from your app. After the upgrade the file is no longer there, and a copy that reappears in `Documents/` is deleted the next time the SDK opens its database.
+Do not read, copy or clean up `Documents/CometChatSDK.db` from your app. After a successful move the file is no longer there, and a copy that reappears in `Documents/` is deleted the next time the SDK opens its database.
 </Warning>
 
 ## Cache resets on key loss
