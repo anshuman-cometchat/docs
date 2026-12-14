@@ -10,11 +10,11 @@ import BuildWithAIMCP from '/snippets/ai/build-with-ai-mcp.mdx';
 <Accordion title="AI Integration Quick Reference">
 
 ```swift
-// CocoaPods
-pod 'CometChatSDK', '4.1.0'
-
-// Swift Package Manager
+// Swift Package Manager (new releases ship here only)
 // https://github.com/cometchat/chat-sdk-ios.git
+// Dependency rule: Up to Next Major Version from 4.2.1
+
+// CocoaPods: the CometChatSDK pod stops at 4.1.10
 ```
 
 ```swift
@@ -58,41 +58,6 @@ Get your credentials from the [CometChat Dashboard](https://app.cometchat.com):
 
 ## Installation
 
-### CocoaPods
-
-Create a `Podfile` in your project directory:
-
-```bash
-$ pod init
-```
-
-Add the CometChat SDK to your Podfile:
-
-```ruby
-platform :ios, '11.0'
-use_frameworks!
-
-target 'MyApp' do
-  pod 'CometChatSDK', '4.1.0'
-end
-```
-
-Install the dependency:
-
-```bash
-$ pod install
-```
-
-To update to the latest version:
-
-```bash
-$ pod update CometChatSDK
-```
-
-<Warning>
-CometChatSDK includes video calling components. We suggest you run on physical devices to avoid errors.
-</Warning>
-
 ### Swift Package Manager
 
 1. Open **Xcode**, go to the project's **General** settings tab and select the project under **Project** in the left column.
@@ -113,6 +78,21 @@ CometChatSDK includes video calling components. We suggest you run on physical d
 <Frame>
   <img src="/images/31711554-ehjnlsoxuq3n7awjtsdjkggol8jegnsjnwgisr4a8nkrr1gt6nfjyd6azzk5c57w-1b3966209f90b9a67a5ad7107b8c25ec.png" />
 </Frame>
+
+<Warning>
+**CocoaPods:** the `CometChatSDK` pod stops at 4.1.10, and new Chat SDK releases ship through Swift Package Manager only. Pods that require `CometChatSDK ~> 4.1`, such as the iOS UI Kit pod, resolve 4.1.10. Move CocoaPods projects to Swift Package Manager to get current releases and fixes.
+</Warning>
+
+<Warning>
+CometChatSDK includes video calling components. We suggest you run on physical devices to avoid errors.
+</Warning>
+
+### Moving from CocoaPods
+
+1. Remove `pod 'CometChatSDK'` from your `Podfile`, then run `pod install` to take it out of the project. If it was the only pod, run `pod deintegrate` instead and delete the `Podfile`, `Podfile.lock`, `Pods` folder and `.xcworkspace`.
+2. Also move any pod that depends on `CometChatSDK`, such as the iOS UI Kit pod `CometChatUIKitSwift`, to Swift Package Manager. Otherwise CocoaPods keeps installing `CometChatSDK` 4.1.10 next to the package.
+3. Add `https://github.com/cometchat/chat-sdk-ios.git` with the [Swift Package Manager](#swift-package-manager) steps above.
+4. Build the project. The package product is also named `CometChatSDK`, so `import CometChatSDK` stays the same.
 
 ### Request Authorization
 

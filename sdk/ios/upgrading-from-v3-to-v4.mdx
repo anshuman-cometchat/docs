@@ -6,7 +6,7 @@ description: "Migrate from CometChat iOS SDK v3 to v4 with updated setup, APIs, 
 <Accordion title="AI Integration Quick Reference">
 
 Key changes from v3 to v4:
-- Chat SDK: `pod 'CometChatSDK'` (was `CometChatPro`)
+- Chat SDK: `pod 'CometChatSDK'` (was `CometChatPro`); the pod stops at 4.1.10, later releases are Swift Package Manager only
 - Calls SDK: `pod 'CometChatCallsSDK'` (was `CometChatCalls`)
 - Import: `import CometChatSDK` (was `import CometChatPro`)
 - Import Calls: `import CometChatCallsSDK` (was `import CometChatCalls`)
@@ -29,6 +29,10 @@ pod 'CometChatCallsSDK', '4.2.2'
 </Tab>
 
 </Tabs>
+
+<Note>
+The `CometChatSDK` pod stops at 4.1.10, and later v4 releases ship through Swift Package Manager only. To stay current, add `CometChatSDK` as a package instead. See [Moving from CocoaPods](/sdk/ios/setup#moving-from-cocoapods).
+</Note>
 
 <Note>
 
