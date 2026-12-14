@@ -120,6 +120,36 @@ The single most useful support signal is `enabled == true` with `atRest == "NONE
 
 Media bytes live outside the database because `Attachment.localPath` is public API and those paths are passed straight to native media loaders. "Encrypted at rest" here always means the message database, never the media cache. Encryption is not end-to-end: the server still sees message content.
 
+## Where the SDK stores its local data
+
+The SDK keeps two local databases, both in your app's `Library/Application Support/cometchat/` folder. Neither one is in `Documents/`.
+
+| Database | Folder | Present when | Encrypted at rest? |
+|---|---|---|---|
+| Offline cache (messages, conversations, the pending-send outbox) | `cometchat/offline/` | Offline support is enabled | Yes, when `atRest` is `"SQLCIPHER"` |
+| `CometChatSDK.db` (the SDK's own cache, including the logged-in user that `getLoggedInUser()` returns) | `cometchat/legacy/` | Always | **No** — `setEncryption(true)` covers the offline cache only |
+
+Both folders get the same file treatment:
+
+- **Excluded from backup.** Neither database is copied to iCloud or to an iTunes/Finder backup.
+- **Data Protection class `completeUntilFirstUserAuthentication`.** The files stay unreadable after a restart until the user unlocks the device for the first time, and readable from then on, so the SDK can still work from background wake-ups. The class is set on the folder as well, so the `-wal`, `-shm` and `-journal` files SQLite creates next to each database get it too.
+
+Each process has its own copy: an app extension that uses the SDK, such as a notification service extension, keeps its own `CometChatSDK.db` in its own container. The database is not shared through an app group.
+
+### Upgrading from an SDK version that used `Documents/`
+
+Earlier SDK versions kept `CometChatSDK.db` in your app's `Documents/` folder. The first time the upgraded SDK opens its database, it moves the file, with its `-wal`, `-shm` and `-journal` files, to `Library/Application Support/cometchat/legacy/`. The user stays logged in, and your app does not need to do anything.
+
+| Situation | What the SDK does |
+|---|---|
+| The move fails | Puts back any files it had moved, uses the `Documents/` copy for this launch, and tries the move again on the next launch. |
+| The `cometchat/legacy/` folder cannot be created | Uses the `Documents/` location for this launch, as earlier versions did. |
+| A copy appears in `Documents/` after the move (for example, the app ran an older SDK version again) | Keeps the file in `Application Support` and deletes the `Documents/` copy. |
+
+<Warning>
+Do not read, copy or clean up `Documents/CometChatSDK.db` from your app. After the upgrade the file is no longer there, and a copy that reappears in `Documents/` is deleted the next time the SDK opens its database.
+</Warning>
+
 ## Cache resets on key loss
 
 If the key can no longer decrypt the stored database, the SDK wipes the local cache and rebuilds it **encrypted** — it never silently falls back to plaintext for a cache that could be encrypted. Any unsent messages still queued in the outbox at that point are lost. They lived inside the unreadable database, so they cannot be counted or reported one by one: `pendingMessagesLost` is `CometChat.offlinePendingCountUnknown` (`-1`). When the reset is `.encryptionChanged` instead, each queued message fails with reason `.discarded` and `pendingMessagesLost` is the exact count, unless the old database could not be read.
