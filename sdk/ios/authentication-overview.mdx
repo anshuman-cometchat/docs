@@ -161,6 +161,10 @@ NSString *authKey = @"AUTH_KEY";
 
 On success, the callback returns a [`User`](/sdk/reference/entities#user) object containing the logged-in user's details.
 
+<Note>
+Xcode Quick Help marks `login(UID:authKey:onSuccess:onError:)` and the deprecated `login(UID:apiKey:onSuccess:onError:)` as development only. The first time your app calls either method after launch, the SDK logs a one-time warning that the Auth Key is for development only and that production apps should call `login(authToken:onSuccess:onError:)`. The SDK logs it in every build of your app, Debug and Release. Find it in the Xcode console, or in Console.app under subsystem `com.cometchat.sdk` and category `Login`. The warning never includes your Auth Key or the UID. Auth Token login does not log it.
+</Note>
+
 ## Login with Auth Token
 
 Auth Token login keeps your Auth Key off the client entirely. Your server generates a token via the REST API and passes it to the client.

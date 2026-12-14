@@ -25,7 +25,8 @@ CometChat.init(appId: "APP_ID", appSettings: appSettings, onSuccess: { _ in
   print("Init failed: \(error.errorDescription)")
 })
 
-// 2. Login (check session first)
+// 2. Login (check session first). Auth Key login is for development only;
+//    in production, use CometChat.login(authToken:onSuccess:onError:)
 if CometChat.getLoggedInUser() == nil {
   CometChat.login(UID: "cometchat-uid-1", authKey: "AUTH_KEY", onSuccess: { user in
     print("Logged in: \(user.stringValue())")
